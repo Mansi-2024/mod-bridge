@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "mod-bridge",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+  "items": [
+    {
+      "label": "🛡 Mod Panel",
+      "description": "View who is reviewing and all mod notes.",
+      "location": "post",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/mod-panel"
+    },
+    {
+      "label": "🟢 Claim Post",
+      "description": "Mark yourself as reviewing this post.",
+      "location": "post",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/claim-post"
+    },
+    {
+      "label": "🔴 Release Post",
+      "description": "Release your claim on this post.",
+      "location": "post",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/release-post"
+    },
+    {
+      "label": "📝 Add Note",
+      "description": "Add an internal mod note to this post.",
+      "location": "post",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/add-note"
+    },
+    {
+      "label": "📬 Modmail Triage",
+      "description": "View and manage categorized modmail threads.",
+      "location": "subreddit",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/modmail-triage"
+    },
+    {
+      "label": "🗑️ Clear Notes",
+      "description": "Clear all mod notes on this post.",
+      "location": "post",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/clear-notes"
+    },
+    {
+    "label": "🗑️ Clear Modmail Index",
+    "description": "Dev tool - clears modmail test data.",
+    "location": "subreddit",
+    "forUserType": "moderator",
+    "endpoint": "/internal/menu/clear-modmail"
+  },
+  {
+  "label": "🏷️ Categorize Modmail",
+  "description": "Manually categorize a modmail thread.",
+  "location": "subreddit",
+  "forUserType": "moderator",
+  "endpoint": "/internal/menu/categorize-modmail"
+},
+{
+  "label": "✅ Resolve Modmail",
+  "description": "Mark a modmail thread as resolved.",
+  "location": "subreddit",
+  "forUserType": "moderator",
+  "endpoint": "/internal/menu/resolve-modmail"
+},
+    {
+      "label": "📊 Activity Feed",
+      "description": "View recent mod actions across the subreddit.",
+      "location": "subreddit",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/activity-feed"
+    },
+    {
+      "label": "📈 Mod Workload",
+      "description": "View current mod team workload at a glance.",
+      "location": "subreddit",
+      "forUserType": "moderator",
+      "endpoint": "/internal/menu/mod-workload"
+    }
+  ]
+},
+  "forms": {
+    "mopComment": "/internal/form/mop-comment-submit",
+    "mopPost": "/internal/form/mop-post-submit",
+    "setupGemini": "/internal/form/setup-gemini-submit",
+    "addNote": "/internal/form/add-note-submit",
+    "modPanel": "/internal/form/mod-panel-submit",
+    "modmailTriage": "/internal/form/modmail-triage-submit",
+    "categorizeModmail": "/internal/form/categorize-modmail-submit",
+    "resolveModmail": "/internal/form/resolve-modmail-submit",
+    "viewWorkload": "/internal/form/view-workload-dismiss",
+    "viewActivity": "/internal/form/view-activity-dismiss",
+    "viewNotes": "/internal/form/view-notes-dismiss"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onModMail": "/internal/triggers/on-modmail"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "permissions": {
+    "reddit": true
+  },
+  "dev": {
+    "subreddit": "mod_bridge_dev"
+  }
+}
